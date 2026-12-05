@@ -1,0 +1,8 @@
+# Files excluded from the 100 % coverage gate (E-02, E-03).
+# Each entry: <path relative to repository root>  # reason
+# Only humble objects belong here: JUCE glue of the plugins (processor and editor classes without logic)
+# and files with declarations only, for which gcov records no executable lines.
+# tools/check-coverage.py fails if a file under src/ is neither covered nor listed here.
+
+src/core/dsp/ProcessSpec.h          # plain data, declarations only
+src/core/dsp/AudioProcessorCore.h   # concept, checked at compile time by AudioProcessorCoreTest
