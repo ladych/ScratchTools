@@ -45,7 +45,7 @@ Ein eigenes VST3 pro Effekt, kein Sammel-Plugin. Die Spalte „Vorbild“ ist de
 
 | # | Plugin | Vorbild | Status |
 |---|---|---|---|
-| 1 | Tuner | ReaTune, nur Stimmgerät | Pflichtenheft Kapitel 1, Freigabe offen |
+| 1 | Tuner | ReaTune, nur Stimmgerät | umgesetzt (Pflichtenheft Kapitel 1); Abnahme A-TU-06 in Scratch Notes und REAPER offen |
 | 2 | Parametrischer EQ | ReaEQ | Grillen offen |
 | 3 | IR-Loader | Nadir (STL Tones), aber mit frei wählbarer Anzahl gemischter IRs | Grillen offen |
 | 4 | Limiter/Kompressor | – | Grillen offen |

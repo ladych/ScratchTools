@@ -1,6 +1,6 @@
 # Pflichtenheft: ScratchTools
 
-Stand: 06.12.2026 · Entwurf v0.1 · Alex
+Stand: 06.12.2026 · v0.2 (Kapitel 1 freigegeben und umgesetzt) · Alex
 
 Je Effekt ein Kapitel, in der Reihenfolge aus dem Lastenheft (Abschnitt 3). Ein Kapitel entsteht nach dem Grillen und wird erst nach Alex' Freigabe umgesetzt. Die Anforderungen Q-01 bis Q-07 und die Vorgaben E-01 bis E-09 aus dem Lastenheft gelten für jedes Plugin und werden hier nicht wiederholt.
 
@@ -48,9 +48,9 @@ Grün bei höchstens ±1 Cent Abweichung, sonst neutral; ausgegraut ohne Signal 
 ### 1.4 Verfahren
 
 - **Tonhöhe:** McLeod Pitch Method (normalisierte quadratische Differenzfunktion, NSDF) über eine Autokorrelation per FFT, mit parabolischer Interpolation des gewählten Maximums. Die FFT kommt aus Scratch Notes (`rhythm::PowerSpectrum`) und wird für komplexe Spektren erweitert.
-- **Feinmessung:** Weil die Periodenschätzung allein ±0,1 Cent nicht sicher erreicht, wird die Frequenz verfeinert: Das Signal wird mit einem komplexen Oszillator auf der grob gemessenen Frequenz gemischt und tiefpassgefiltert; die Drehgeschwindigkeit der Phase über aufeinanderfolgende Fenster ergibt die genaue Frequenz.
+- **Feinmessung:** Weil die Periodenschätzung allein ±0,1 Cent nicht sicher erreicht, wird die Frequenz verfeinert: Das Signal wird mit einem komplexen Oszillator auf der grob gemessenen Frequenz gemischt und tiefpassgefiltert; die Drehgeschwindigkeit der Phase über aufeinanderfolgende Fenster ergibt die genaue Frequenz. Umgesetzt mit Blackman-Fenster und einer Ausgleichsgeraden durch die Phasen der letzten 0,5 s; ein neuer Ton (mehr als 10 Cent von der Referenz entfernt) beginnt eine neue Messung. Die volle Genauigkeit ist also etwa eine halbe Sekunde nach dem Anschlag erreicht. In den Tests liegt der größte Fehler bei 0,012 Cent.
 - **Strobe:** dieselbe Phase relativ zur Sollfrequenz der Note. Das Muster wird um diese Phase verschoben, steht also genau dann still, wenn der Ton stimmt, wie bei einem echten Strobe-Tuner.
-- **Fenster:** Länge mindestens drei Perioden der tiefsten Note (bei E1 und 48 kHz etwa 3500 Samples, bei E0 etwa 7000), Überlappung 75 %, also eine neue Messung nach jedem Viertel-Fenster.
+- **Fenster:** Länge vier Perioden der tiefsten Note minus einen halben Halbton (bei E1 und 48 kHz 4797 Samples, bei E0 etwa 9600), Überlappung 75 %, also eine neue Messung nach jedem Viertel-Fenster. Vier statt drei Perioden, damit der zweite Oberton bei der Feinmessung außerhalb der Hauptkeule des Blackman-Fensters liegt.
 - **Gate:** RMS-Pegel des Fensters gegen die Ansprechschwelle; zusätzlich muss das NSDF-Maximum eine Mindestklarheit haben, sonst gilt der Ton als nicht erkannt.
 
 ### 1.5 Aufbau
