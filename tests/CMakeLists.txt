@@ -7,7 +7,9 @@ add_executable(stools_tests
     core/i18n/TextsTest.cpp
     core/tuner/NoteScaleTest.cpp
     core/tuner/PhaseTrackerTest.cpp
-    core/tuner/PitchDetectorTest.cpp)
+    core/tuner/PitchDetectorTest.cpp
+    core/tuner/TunerAnalysisTest.cpp
+    core/tuner/TunerDisplayTest.cpp)
 
 stools_enable_warnings(stools_tests)
 target_include_directories(stools_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/core)
