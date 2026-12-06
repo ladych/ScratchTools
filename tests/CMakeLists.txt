@@ -6,6 +6,7 @@ add_executable(stools_tests
     core/i18n/LanguageSettingTest.cpp
     core/i18n/TextsTest.cpp
     core/tuner/NoteScaleTest.cpp
+    core/tuner/PhaseTrackerTest.cpp
     core/tuner/PitchDetectorTest.cpp)
 
 stools_enable_warnings(stools_tests)
