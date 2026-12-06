@@ -33,7 +33,7 @@ void TunerCore::sendToAnalysis(const dsp::AudioBlock& block) noexcept
     }
 }
 
-float TunerCore::measuredSample(const dsp::AudioBlock& block, Channel channel, int index) const noexcept
+float TunerCore::measuredSample(const dsp::AudioBlock& block, Channel channel, int index) noexcept
 {
     const auto sample = static_cast<std::size_t>(index);
     if (channel == Channel::Left)

@@ -36,7 +36,7 @@ public:
 private:
     void computeNsdf(std::span<const float> window) noexcept;
     [[nodiscard]] std::optional<int> choosePeak() const noexcept;
-    template <typename Visitor> void forEachKeyMaximum(Visitor&& visit) const noexcept;
+    template <typename Visitor> void forEachKeyMaximum(const Visitor& visit) const noexcept;
     [[nodiscard]] PitchEstimate interpolate(int lag) const noexcept;
 
     double sampleRate_;

@@ -2,7 +2,7 @@
 
 #include <array>
 #include <cctype>
-#include <cstdio>
+#include <charconv>
 #include <utility>
 
 namespace stools::i18n
@@ -43,8 +43,9 @@ char Texts::decimalSeparator() const noexcept
 std::string Texts::formatDecimal(double value, int decimals) const
 {
     std::array<char, 64> buffer{};
-    const int length = std::snprintf(buffer.data(), buffer.size(), "%.*f", decimals, value);
-    std::string text(buffer.data(), static_cast<std::size_t>(length));
+    const auto result = std::to_chars(
+        buffer.data(), buffer.data() + buffer.size(), value, std::chars_format::fixed, decimals);
+    std::string text(buffer.data(), result.ptr);
     if (const auto point = text.find('.'); point != std::string::npos)
         text[point] = decimalSeparator();
     return text;

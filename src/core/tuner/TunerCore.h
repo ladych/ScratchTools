@@ -5,13 +5,14 @@
 #include "dsp/SpscRingBuffer.h"
 
 #include <atomic>
+#include <cstdint>
 #include <vector>
 
 namespace stools::tuner
 {
 
 /// Which input the tuner measures on a stereo track (F-TU-05).
-enum class Channel
+enum class Channel : std::uint8_t
 {
     Sum,
     Left,
@@ -34,12 +35,12 @@ public:
     void prepare(const dsp::ProcessSpec& spec);
     void reset() noexcept {}
     void process(const dsp::AudioBlock& block) noexcept;
-    [[nodiscard]] int latencySamples() const noexcept { return 0; }
+    [[nodiscard]] static int latencySamples() noexcept { return 0; }
 
 private:
     void sendToAnalysis(const dsp::AudioBlock& block) noexcept;
-    [[nodiscard]] float
-    measuredSample(const dsp::AudioBlock& block, Channel channel, int index) const noexcept;
+    [[nodiscard]] static float
+    measuredSample(const dsp::AudioBlock& block, Channel channel, int index) noexcept;
 
     dsp::SpscRingBuffer& toAnalysis_;
     std::vector<float> scratch_;

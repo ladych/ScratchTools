@@ -79,7 +79,7 @@ std::optional<int> PitchDetector::choosePeak() const noexcept
     return chosen;
 }
 
-template <typename Visitor> void PitchDetector::forEachKeyMaximum(Visitor&& visit) const noexcept
+template <typename Visitor> void PitchDetector::forEachKeyMaximum(const Visitor& visit) const noexcept
 {
     // Key maxima: the highest point of each positive region after the zero-lag lobe.
     int lag = 1;

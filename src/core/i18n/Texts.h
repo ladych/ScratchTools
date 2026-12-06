@@ -1,19 +1,20 @@
 #pragma once
 
+#include <cstdint>
 #include <string>
 #include <string_view>
 
 namespace stools::i18n
 {
 
-enum class Language
+enum class Language : std::uint8_t
 {
     English,
     German,
 };
 
 /// Every UI text of the plugins.
-enum class TextId
+enum class TextId : std::uint8_t
 {
     ReferencePitch,
     LowestNote,
