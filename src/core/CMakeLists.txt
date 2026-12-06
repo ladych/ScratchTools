@@ -6,6 +6,7 @@ add_library(stools_core STATIC
     i18n/LanguageSetting.cpp
     i18n/Texts.cpp
     tuner/NoteScale.cpp
+    tuner/PhaseTracker.cpp
     tuner/PitchDetector.cpp)
 
 target_include_directories(stools_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
