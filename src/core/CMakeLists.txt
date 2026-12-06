@@ -1,7 +1,10 @@
 # Testable logic (E-02): everything in this library is measured by the coverage gate. No JUCE here, so the
 # tests, the coverage build and the sanitizer builds need neither JUCE nor its system libraries.
 add_library(stools_core STATIC
-    dsp/Decibels.cpp)
+    dsp/Decibels.cpp
+    i18n/LanguageSetting.cpp
+    i18n/Texts.cpp
+    tuner/NoteScale.cpp)
 
 target_include_directories(stools_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 stools_enable_warnings(stools_core)

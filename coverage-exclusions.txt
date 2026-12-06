@@ -6,3 +6,4 @@
 
 src/core/dsp/ProcessSpec.h          # plain data, declarations only
 src/core/dsp/AudioProcessorCore.h   # concept, checked at compile time by AudioProcessorCoreTest
+src/core/settings/ISettingsStore.h  # interface, declarations only
