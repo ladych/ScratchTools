@@ -9,6 +9,7 @@ Gerüst: CMake, gemeinsame DSP-Bibliothek `stools_core`, Tests, CI. Noch kein Ef
 ## Planung
 
 - [Lastenheft](docs/Lastenheft_ScratchTools.md)
+- [Pflichtenheft](docs/Pflichtenheft_ScratchTools.md): je Effekt ein Kapitel
 
 ## Bauen
 
