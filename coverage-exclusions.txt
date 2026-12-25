@@ -6,3 +6,12 @@
 
 src/core/dsp/ProcessSpec.h          # plain data, declarations only
 src/core/dsp/AudioProcessorCore.h   # concept, checked at compile time by AudioProcessorCoreTest
+src/core/settings/ISettingsStore.h  # interface, declarations only
+src/plugins/Tuner/TunerProcessor.h      # JUCE AudioProcessor: parameters, buses, state; audio path in tuner::TunerCore
+src/plugins/Tuner/TunerProcessor.cpp    # JUCE AudioProcessor: parameters, buses, state; audio path in tuner::TunerCore
+src/plugins/Tuner/TunerEditor.h         # JUCE editor: draws tuner::TunerDisplay's state, controls via parameter attachments
+src/plugins/Tuner/TunerEditor.cpp       # JUCE editor: draws tuner::TunerDisplay's state, controls via parameter attachments
+src/plugins/Tuner/AnalysisThread.h      # juce::Thread feeding tuner::TunerAnalysis from the ring buffer, no logic
+src/plugins/Tuner/AnalysisThread.cpp    # juce::Thread feeding tuner::TunerAnalysis from the ring buffer, no logic
+src/plugins/Tuner/JuceSettingsStore.h   # settings::ISettingsStore over juce::PropertiesFile, no logic
+src/plugins/Tuner/JuceSettingsStore.cpp # settings::ISettingsStore over juce::PropertiesFile, no logic

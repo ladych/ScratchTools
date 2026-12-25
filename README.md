@@ -4,11 +4,14 @@ Schlichte Effekt-Plugins (VST3, JUCE/C++) für Linux und Windows, in erster Lini
 
 ## Stand
 
-Gerüst: CMake, gemeinsame DSP-Bibliothek `stools_core`, Tests, CI. Noch kein Effekt. Geplant, in dieser Reihenfolge: Tuner, parametrischer EQ, IR-Loader, Limiter/Kompressor, Multiband-Kompressor.
+**Tuner** (`ScratchTools Tuner.vst3`): chromatisches Stimmgerät mit Strobe, ±0,1 Cent, Kammerton 420–460 Hz, tiefste Note E0 bis E2, Messkanal, Stumm, Ansprechschwelle, Oberfläche Deutsch/Englisch (Pflichtenheft Kapitel 1). Die Analyse läuft nur, solange das Fenster des Plugins offen ist.
+
+Geplant, in dieser Reihenfolge: parametrischer EQ, IR-Loader, Limiter/Kompressor, Multiband-Kompressor.
 
 ## Planung
 
 - [Lastenheft](docs/Lastenheft_ScratchTools.md)
+- [Pflichtenheft](docs/Pflichtenheft_ScratchTools.md): je Effekt ein Kapitel
 
 ## Bauen
 
